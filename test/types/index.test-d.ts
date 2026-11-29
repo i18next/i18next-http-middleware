@@ -50,12 +50,17 @@ expectType<void>(
 );
 
 const freshMiddleware = freshPlugin(i18next);
+// Fresh's own types are not a dependency: a response with headers stands in for Response
+interface FreshResponse { headers: { get(name: string): string | null } }
 declare const freshContext: {
   state: { appConfig: object };
-  req: globalThis.Request;
-  next(): Promise<globalThis.Response>;
+  req: unknown;
+  next(): Promise<FreshResponse>;
 };
-expectType<Promise<globalThis.Response>>(freshMiddleware(freshContext));
+expectType<Promise<FreshResponse>>(freshMiddleware(freshContext));
+// `new App()` without a State type gives the middleware `state: unknown`
+declare const untypedFreshContext: { state: unknown; req: unknown; next(): Promise<FreshResponse> };
+expectType<Promise<FreshResponse>>(freshMiddleware(untypedFreshContext));
 
 declare const freshState: FreshI18nState;
 expectNotType<any>(freshState);

@@ -86,10 +86,12 @@ export interface FreshI18nState extends Omit<I18NextRequest, "language"> {
   locale: string | undefined;
 }
 
+// Structural, so neither Fresh nor DOM types are needed: `state: unknown` takes an App without a State
+// type, and the middleware resolves to whatever `ctx.next()` resolves to (Fresh's Response).
 export function freshPlugin(
   i18next: I18next,
   options?: HandleOptions
-): (ctx: { state: object; req: object; next(): Promise<globalThis.Response> }) => Promise<globalThis.Response>;
+): <R>(ctx: { state: unknown; req: unknown; next(): Promise<R> }) => Promise<R>;
 
 export function plugin(
   instance: any,
