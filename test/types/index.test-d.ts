@@ -21,7 +21,7 @@ const noop = () => {};
 
 expectType<Handler>(handle(i18next));
 
-expectType<Handler>(plugin({}, { i18next: i18next }, noop));
+expectType<void>(plugin({}, { i18next: i18next }, noop));
 
 expectType<Handler>(getResourcesHandler(i18next));
 
