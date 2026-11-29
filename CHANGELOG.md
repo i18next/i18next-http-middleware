@@ -1,3 +1,6 @@
+## Unreleased
+- fix: the TypeScript declaration of `freshPlugin` returns the Fresh middleware instead of `Promise<any>`, so the documented `app.use(freshPlugin(i18next))` type-checks with Fresh 2 (it failed with "Did you forget to use 'await'?"), also for an App without a State type, and without DOM types. The new `FreshI18nState` type describes what the middleware puts on `ctx.state` (`t`, `i18n`, `language`, `languages`, `lng`, `locale`). Thanks [@cailloumajor](https://github.com/cailloumajor) ([#150](https://github.com/i18next/i18next-http-middleware/pull/150))
+
 ## [v3.11.1](https://github.com/i18next/i18next-http-middleware/compare/v3.11.0...v3.11.1)
 - fix: `missingKeyHandler` passes an error while saving a body that is read async (abc's `ctx.body()` on Deno) on to the framework, like it does for a body read sync. It was an unhandled rejection, which ends the process, and the request never got an answer.
 
