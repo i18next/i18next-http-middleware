@@ -3,10 +3,12 @@ import {
   missingKeyHandler,
   addRoute,
   handle,
+  freshPlugin,
+  FreshI18nState,
   plugin,
   LanguageDetector,
 } from "../../index";
-import { expectType } from "tsd";
+import { expectNotType, expectType } from "tsd";
 import {
   Handler,
   Application,
@@ -46,3 +48,19 @@ expectType<void>(languageDetector.detect(<Request>{}, <Response>{}, ["en"]));
 expectType<void>(
   languageDetector.cacheUserLanguage(<Request>{}, <Response>{}, "en", true)
 );
+
+const freshMiddleware = freshPlugin(i18next);
+declare const freshContext: {
+  state: { appConfig: object };
+  req: globalThis.Request;
+  next(): Promise<globalThis.Response>;
+};
+expectType<Promise<globalThis.Response>>(freshMiddleware(freshContext));
+
+declare const freshState: FreshI18nState;
+expectNotType<any>(freshState);
+expectType<typeof i18next.t>(freshState.t);
+expectType<string | undefined>(freshState.language);
+expectType<string | undefined>(freshState.lng);
+expectType<string | undefined>(freshState.locale);
+expectType<string[]>(freshState.languages);
