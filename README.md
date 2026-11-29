@@ -266,6 +266,18 @@ const app = new App()
   });
 ```
 
+In TypeScript, extend the exported `FreshI18nState` when declaring your app state:
+
+```ts
+import type { FreshI18nState } from 'i18next-http-middleware';
+
+interface State extends FreshI18nState {
+  appName: string;
+}
+
+const app = new App<State>().use(i18nextMiddleware.freshPlugin(i18next));
+```
+
 ## add routes
 
 ```js

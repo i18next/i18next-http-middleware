@@ -80,7 +80,16 @@ export function handle(i18next: I18next, options?: HandleOptions): Handler;
 
 export function koaPlugin(i18next: I18next, options?: HandleOptions): (context: unknown, next: Function) => any;
 
-export function freshPlugin(i18next:I18next, options?: HandleOptions): Promise<any>;
+export interface FreshI18nState extends Omit<I18NextRequest, "language"> {
+  language: string | undefined;
+  lng: string | undefined;
+  locale: string | undefined;
+}
+
+export function freshPlugin(
+  i18next: I18next,
+  options?: HandleOptions
+): (ctx: { state: object; req: object; next(): Promise<globalThis.Response> }) => Promise<globalThis.Response>;
 
 export function plugin(
   instance: any,
