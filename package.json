@@ -48,7 +48,7 @@
     "expect.js": "0.3.1",
     "express": "5.2.1",
     "fastify": "5.12.6",
-    "i18next": "26.0.5",
+    "i18next": "26.3.4",
     "mocha": "11.7.5",
     "preact": "10.29.1",
     "preact-render-to-string": "6.6.7",
